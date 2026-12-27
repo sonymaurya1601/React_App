@@ -4,7 +4,7 @@ pipeline {
     stages {
         stage('Checkout SCM') {
             steps {
-                dir('React-Jenkins-App')
+                dir('React_App')
                 {
                 checkout scm
                 echo "Code checked out successfully"
@@ -13,7 +13,7 @@ pipeline {
         }
         stage('Install Tools') {
             steps {
-                dir('React-Jenkins-App')
+                dir('React_App')
                 {
                 sh "sudo apt update"
                 sh "sudo apt install nodejs npm nginx -y"
@@ -23,7 +23,7 @@ pipeline {
         }
         stage('Install Dependencies') {
             steps {
-                dir('React-Jenkins-App')
+                dir('React_App')
                 {
                     sh "npm install"
                     echo "Dependencies installed successfully"
@@ -32,7 +32,7 @@ pipeline {
         }
         stage('Build') {
             steps {
-                dir('React-Jenkins-App')
+                dir('React_App')
                 {
                 sh 'npm run build'
                 sh "npm run build"
@@ -43,7 +43,7 @@ pipeline {
         stage('Deploy') {
             
             steps {
-                dir('React-Jenkins-App')
+                dir('React_App')
                 {
                 sh 'npm run build'
                 sh "sudo cp -r dist/* /var/www/html/"
